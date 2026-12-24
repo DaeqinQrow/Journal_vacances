@@ -2,12 +2,11 @@
 
 [ext_resource type="Texture2D" uid="uid://b8axjo200eahe" path="res://icon.svg" id="1_vaaol"]
 
-[node name="BookMark" type="TextureRect" unique_id=991674406]
+[node name="BookMark" type="TextureButton" unique_id=1692670601]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_bottom = -378.0
+offset_bottom = 504.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_vaaol")
-expand_mode = 5
+texture_normal = ExtResource("1_vaaol")

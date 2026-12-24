@@ -1,11 +1,14 @@
 [gd_scene format=3 uid="uid://01neogflq1c8"]
 
+[ext_resource type="Script" uid="uid://b7sdngmua2b1j" path="res://journal_hud.gd" id="1_m7odj"]
 [ext_resource type="Texture2D" uid="uid://b8axjo200eahe" path="res://icon.svg" id="1_rlc2u"]
-[ext_resource type="PackedScene" uid="uid://lcp2kd7c1p00" path="res://book_mark.tscn" id="2_1btka"]
-[ext_resource type="PackedScene" uid="uid://cru33cvy6rg60" path="res://tab.tscn" id="3_1btka"]
 
-[node name="JournalHUD" type="CanvasLayer" unique_id=1852586800]
+[node name="JournalHUD" type="CanvasLayer" unique_id=1852586800 node_paths=PackedStringArray("bookmarks_container", "tabs_container")]
 layer = 100
+script = ExtResource("1_m7odj")
+bookmarks_container = NodePath("BackHUD/BookMarksContainer")
+tabs_container = NodePath("BackHUD/TabsContainer")
+bookmark_count = 7
 
 [node name="BackHUD" type="Control" parent="." unique_id=577113912]
 layout_mode = 3
@@ -31,21 +34,6 @@ anchor_bottom = 1.0
 offset_right = 96.0
 grow_vertical = 2
 
-[node name="BookMark" parent="BackHUD/BookMarksContainer" unique_id=991674406 instance=ExtResource("2_1btka")]
-layout_mode = 2
-
-[node name="BookMark2" parent="BackHUD/BookMarksContainer" unique_id=889839811 instance=ExtResource("2_1btka")]
-layout_mode = 2
-
-[node name="BookMark3" parent="BackHUD/BookMarksContainer" unique_id=804508443 instance=ExtResource("2_1btka")]
-layout_mode = 2
-
-[node name="BookMark4" parent="BackHUD/BookMarksContainer" unique_id=1006462658 instance=ExtResource("2_1btka")]
-layout_mode = 2
-
-[node name="BookMark5" parent="BackHUD/BookMarksContainer" unique_id=857517918 instance=ExtResource("2_1btka")]
-layout_mode = 2
-
 [node name="TabsContainer" type="HBoxContainer" parent="BackHUD" unique_id=1196463125]
 layout_mode = 1
 anchors_preset = -1
@@ -54,18 +42,6 @@ anchor_right = 1.0
 anchor_bottom = 0.2175926
 grow_horizontal = 0
 alignment = 2
-
-[node name="MapTab" parent="BackHUD/TabsContainer" unique_id=300320022 instance=ExtResource("3_1btka")]
-layout_mode = 2
-
-[node name="MapTab2" parent="BackHUD/TabsContainer" unique_id=1748550287 instance=ExtResource("3_1btka")]
-layout_mode = 2
-
-[node name="MapTab3" parent="BackHUD/TabsContainer" unique_id=1021384574 instance=ExtResource("3_1btka")]
-layout_mode = 2
-
-[node name="MapTab4" parent="BackHUD/TabsContainer" unique_id=1536860325 instance=ExtResource("3_1btka")]
-layout_mode = 2
 
 [node name="PagesControler" type="HBoxContainer" parent="." unique_id=1113385058]
 offset_right = 40.0
