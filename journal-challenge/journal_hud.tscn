@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://01neogflq1c8"]
+
+[ext_resource type="Texture2D" uid="uid://b8axjo200eahe" path="res://icon.svg" id="1_rlc2u"]
+[ext_resource type="PackedScene" uid="uid://lcp2kd7c1p00" path="res://book_mark.tscn" id="2_1btka"]
+[ext_resource type="PackedScene" uid="uid://cru33cvy6rg60" path="res://tab.tscn" id="3_1btka"]
+
+[node name="JournalHUD" type="CanvasLayer" unique_id=1852586800]
+layer = 100
+
+[node name="BackHUD" type="Control" parent="." unique_id=577113912]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BackGroundText" type="TextureRect" parent="BackHUD" unique_id=210274975]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_rlc2u")
+
+[node name="BookMarksContainer" type="VBoxContainer" parent="BackHUD" unique_id=342205948]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 96.0
+grow_vertical = 2
+
+[node name="BookMark" parent="BackHUD/BookMarksContainer" unique_id=991674406 instance=ExtResource("2_1btka")]
+layout_mode = 2
+
+[node name="BookMark2" parent="BackHUD/BookMarksContainer" unique_id=889839811 instance=ExtResource("2_1btka")]
+layout_mode = 2
+
+[node name="BookMark3" parent="BackHUD/BookMarksContainer" unique_id=804508443 instance=ExtResource("2_1btka")]
+layout_mode = 2
+
+[node name="BookMark4" parent="BackHUD/BookMarksContainer" unique_id=1006462658 instance=ExtResource("2_1btka")]
+layout_mode = 2
+
+[node name="BookMark5" parent="BackHUD/BookMarksContainer" unique_id=857517918 instance=ExtResource("2_1btka")]
+layout_mode = 2
+
+[node name="TabsContainer" type="HBoxContainer" parent="BackHUD" unique_id=1196463125]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.3845486
+anchor_right = 1.0
+anchor_bottom = 0.2175926
+grow_horizontal = 0
+alignment = 2
+
+[node name="MapTab" parent="BackHUD/TabsContainer" unique_id=300320022 instance=ExtResource("3_1btka")]
+layout_mode = 2
+
+[node name="MapTab2" parent="BackHUD/TabsContainer" unique_id=1748550287 instance=ExtResource("3_1btka")]
+layout_mode = 2
+
+[node name="MapTab3" parent="BackHUD/TabsContainer" unique_id=1021384574 instance=ExtResource("3_1btka")]
+layout_mode = 2
+
+[node name="MapTab4" parent="BackHUD/TabsContainer" unique_id=1536860325 instance=ExtResource("3_1btka")]
+layout_mode = 2
+
+[node name="PagesControler" type="HBoxContainer" parent="." unique_id=1113385058]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="PagesLeft" type="Control" parent="PagesControler" unique_id=2074910957]
+layout_mode = 2
+
+[node name="PagesRight" type="Control" parent="PagesControler" unique_id=314294017]
+layout_mode = 2
+
+[node name="ToolsPalette" type="HBoxContainer" parent="." unique_id=715117251]
+offset_right = 40.0
+offset_bottom = 40.0

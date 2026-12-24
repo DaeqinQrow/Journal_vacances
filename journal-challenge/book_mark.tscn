@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://lcp2kd7c1p00"]
+
+[ext_resource type="Texture2D" uid="uid://b8axjo200eahe" path="res://icon.svg" id="1_vaaol"]
+
+[node name="BookMark" type="TextureRect" unique_id=991674406]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -378.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_vaaol")
+expand_mode = 5

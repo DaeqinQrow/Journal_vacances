@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cru33cvy6rg60"]
+
+[ext_resource type="Texture2D" uid="uid://c67gbbavssum2" path="res://texture_tab_map.png" id="1_kab8h"]
+
+[node name="MapTab" type="TextureRect" unique_id=300320022]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_kab8h")
+expand_mode = 3
