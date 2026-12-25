@@ -89,3 +89,25 @@ func _on_bookmark_pressed(bookmark_index: int, target_page: int) -> void:
 			print("BOOKMARK 1 -> sauter à la page %d" % target_page)
 		_:
 			print("BOOKMARK %d -> sauter à la page %d" % [bookmark_index, target_page])
+			
+			
+			
+
+
+func _input(_event: InputEvent) -> void:
+	if JournalManager.current_state == JournalManager.GAMESTATE.PLAYING:
+		if Input.is_action_just_pressed("Journal"):
+			JournalManager.current_state = JournalManager.GAMESTATE.ANIMATING
+			self.show()
+			var tween = get_tree().create_tween()
+			tween.tween_property(self, "offset", Vector2(0, 0), 0.5)
+			await tween.finished
+			JournalManager.current_state = JournalManager.GAMESTATE.JOURNAL
+	if JournalManager.current_state == JournalManager.GAMESTATE.JOURNAL:
+		if Input.is_action_just_pressed("Journal"):
+			JournalManager.current_state = JournalManager.GAMESTATE.ANIMATING
+			var tween = get_tree().create_tween()
+			tween.tween_property(self, "offset", Vector2(0, 600), 0.5)
+			await tween.finished
+			self.hide()
+			JournalManager.current_state = JournalManager.GAMESTATE.PLAYING

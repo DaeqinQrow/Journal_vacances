@@ -1,0 +1,5 @@
+extends Node
+
+
+enum GAMESTATE {PLAYING, JOURNAL, PAUSE, ANIMATING, ENDGAME }
+var current_state := GAMESTATE.PLAYING

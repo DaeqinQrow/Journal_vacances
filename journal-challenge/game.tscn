@@ -2,6 +2,14 @@
 
 [ext_resource type="PackedScene" uid="uid://01neogflq1c8" path="res://journal_hud.tscn" id="1_80nbo"]
 
+[sub_resource type="DrawableTexture2D" id="DrawableTexture2D_xrivr"]
+
 [node name="Game" type="Node2D" unique_id=509207059]
 
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2123071038]
+position = Vector2(556, 299)
+scale = Vector2(2.625, 1)
+texture = SubResource("DrawableTexture2D_xrivr")
+
 [node name="JournalHUD" parent="." unique_id=1852586800 instance=ExtResource("1_80nbo")]
+visible = false
