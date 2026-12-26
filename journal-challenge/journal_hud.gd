@@ -23,10 +23,6 @@ func _ready() -> void:
 func turn_to_page(target_page: int, dir: float) -> void:
 	if JournalManager.current_state != JournalManager.GAMESTATE.JOURNAL:
 		return
-	JournalManager.current_state = JournalManager.GAMESTATE.ANIMATING
-
-	# 1. Préparer front_tex (état actuel) et back_tex (état cible)
-	# ... mise à jour des textures / viewports ...
 
 	if _flip_mat:
 		_flip_mat.set_shader_parameter("direction", dir)
@@ -41,15 +37,14 @@ func turn_to_page(target_page: int, dir: float) -> void:
 			1.0,
 			0.45
 		)
+		
 		await tween.finished
 
 	# 2. Valider l'index réel + masquer l'overlay
 	go_to_page(target_page)
 	if _flip_mat:
 		_flip_mat.set_shader_parameter("progress", 0.0)
-		flip_overlay.hide()
-
-	JournalManager.current_state = JournalManager.GAMESTATE.JOURNAL
+		#flip_overlay.hide()
 
 func _on_prev_page_pressed() -> void:
 	turn_to_page(current_page - 2, -1)
@@ -101,5 +96,5 @@ func _on_texture_button_5_pressed() -> void:
 		turn_to_page(12, -1)
 	if current_page < 12:
 		turn_to_page(12, 1)
-	if current_page == 0:
+	if current_page == 12:
 		return
