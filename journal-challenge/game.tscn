@@ -12,4 +12,3 @@ scale = Vector2(2.625, 1)
 texture = SubResource("DrawableTexture2D_xrivr")
 
 [node name="JournalHUD" parent="." unique_id=1852586800 instance=ExtResource("1_80nbo")]
-visible = false

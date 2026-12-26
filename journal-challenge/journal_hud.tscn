@@ -3,13 +3,15 @@
 [ext_resource type="Script" uid="uid://b7sdngmua2b1j" path="res://journal_hud.gd" id="1_m7odj"]
 [ext_resource type="Texture2D" uid="uid://bk3lycbje65b3" path="res://assets/BG_leather.jpg" id="2_rlc2u"]
 [ext_resource type="Texture2D" uid="uid://brt30g67ucabq" path="res://assets/page.jpg" id="3_1btka"]
+[ext_resource type="Texture2D" uid="uid://bj0a6eu2k63qp" path="res://assets/bookmark.png" id="4_m7odj"]
+[ext_resource type="Script" uid="uid://b70lmueh0jd2b" path="res://test_button_squash.gd" id="5_3fw1a"]
 
-[node name="JournalHUD" type="CanvasLayer" unique_id=1852586800 node_paths=PackedStringArray("bookmarks_container", "tabs_container")]
+[node name="JournalHUD" type="CanvasLayer" unique_id=1852586800 node_paths=PackedStringArray("prev_page_button", "next_page_button", "page_label")]
 layer = 100
 script = ExtResource("1_m7odj")
-bookmarks_container = NodePath("BackHUD/BookMarksContainer")
-tabs_container = NodePath("BackHUD/TabsContainer")
-bookmark_count = 7
+prev_page_button = NodePath("PrevPage")
+next_page_button = NodePath("NextPage")
+page_label = NodePath("testlabel")
 
 [node name="BackHUD" type="Control" parent="." unique_id=577113912]
 layout_mode = 3
@@ -28,22 +30,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_rlc2u")
-
-[node name="BookMarksContainer" type="VBoxContainer" parent="BackHUD" unique_id=342205948]
-layout_mode = 1
-anchors_preset = 9
-anchor_bottom = 1.0
-offset_right = 96.0
-grow_vertical = 2
-
-[node name="TabsContainer" type="HBoxContainer" parent="BackHUD" unique_id=1196463125]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.3845486
-anchor_right = 1.0
-anchor_bottom = 0.2175926
-grow_horizontal = 0
-alignment = 2
 
 [node name="PagesControler" type="HBoxContainer" parent="." unique_id=1113385058]
 anchors_preset = -1
@@ -89,3 +75,105 @@ expand_mode = 1
 [node name="ToolsPalette" type="HBoxContainer" parent="." unique_id=715117251]
 offset_right = 40.0
 offset_bottom = 40.0
+
+[node name="BookMarksContainer" type="VBoxContainer" parent="." unique_id=342205948]
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 128.0
+grow_vertical = 2
+
+[node name="TabsContainer" type="HBoxContainer" parent="." unique_id=1196463125]
+anchors_preset = -1
+anchor_left = 0.3845486
+anchor_right = 1.0
+anchor_bottom = 0.2175926
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -14.0
+offset_bottom = -73.0
+grow_horizontal = 0
+alignment = 2
+
+[node name="TextureButton" type="TextureButton" parent="TabsContainer" unique_id=378794628]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 8
+texture_normal = ExtResource("4_m7odj")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="TextureButton2" type="TextureButton" parent="TabsContainer" unique_id=2048754923]
+self_modulate = Color(0, 0.9, 0.5699999, 1)
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 8
+texture_normal = ExtResource("4_m7odj")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="TextureButton3" type="TextureButton" parent="TabsContainer" unique_id=1663755932]
+self_modulate = Color(0.9759999, 0.52, 1, 1)
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 8
+texture_normal = ExtResource("4_m7odj")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="TextureButton4" type="TextureButton" parent="TabsContainer" unique_id=1360498143]
+self_modulate = Color(0.8716666, 0.65, 1, 1)
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 8
+texture_normal = ExtResource("4_m7odj")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="TextureButton5" type="TextureButton" parent="TabsContainer" unique_id=116169246]
+self_modulate = Color(1, 0, 0, 1)
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 8
+texture_normal = ExtResource("4_m7odj")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("5_3fw1a")
+
+[node name="PrevPage" type="Button" parent="." unique_id=2067198156]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -31.0
+offset_right = 41.0
+grow_vertical = 0
+text = "Previous"
+
+[node name="NextPage" type="Button" parent="." unique_id=1056665561]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -45.0
+offset_top = -31.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Next"
+
+[node name="testlabel" type="Label" parent="." unique_id=1138736807]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "test"
+
+[connection signal="mouse_entered" from="TabsContainer/TextureButton5" to="TabsContainer/TextureButton5" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="TabsContainer/TextureButton5" to="TabsContainer/TextureButton5" method="_on_mouse_exited"]
+[connection signal="pressed" from="TabsContainer/TextureButton5" to="." method="_on_texture_button_5_pressed"]

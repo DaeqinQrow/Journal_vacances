@@ -1,16 +1,10 @@
 [gd_scene format=3 uid="uid://cru33cvy6rg60"]
 
-[ext_resource type="Texture2D" uid="uid://c67gbbavssum2" path="res://texture_tab_map.png" id="1_kab8h"]
-[ext_resource type="Texture2D" uid="uid://m2c1px5fdk2d" path="res://texture_tab_index.png" id="2_70i6g"]
-
-[node name="MapTab" type="TextureButton" unique_id=604993163]
+[node name="MapTab" type="Button" unique_id=194478851]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = -777.0
+offset_right = -1035.0
+offset_bottom = -352.0
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(0.5, 0.5)
-texture_normal = ExtResource("2_70i6g")
-texture_pressed = ExtResource("2_70i6g")
-texture_hover = ExtResource("1_kab8h")
