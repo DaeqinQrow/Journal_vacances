@@ -17,6 +17,7 @@ config/icon="res://icon.svg"
 
 [autoload]
 
+BookPageList="*uid://bh22e1pdcjr0h"
 JournalManager="*uid://clxyu7wleveym"
 
 [display]

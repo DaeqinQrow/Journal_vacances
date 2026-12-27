@@ -4,7 +4,7 @@ extends CanvasLayer
 @export var next_page_button: BaseButton
 @export var page_label: Label # optionnel, pour le test
 @export var flip_overlay: ColorRect
-@export var total_pages: int = 15 # nombre de pages placeholder
+@export var total_pages: int = JournalManager.pages.size() # nombre de pages placeholder
 @export var l_page_container: Control
 @export var r_page_container: Control
 
@@ -56,7 +56,6 @@ func _on_prev_page_pressed() -> void:
 
 func _on_next_page_pressed() -> void:
 	turn_to_page(current_page + 2, 1)
-	print(current_page)
 
 func go_to_page(index: int) -> void:
 	var max_index := maxi(total_pages - 1, 0)
@@ -72,7 +71,7 @@ func _refresh_page_ui() -> void:
 	if next_page_button:
 		next_page_button.disabled = current_page >= max_index
 	if page_label:
-		page_label.text = "Pages affichées : %d et %d. Total pages: %d" % [current_page, current_page + 1, total_pages]
+		page_label.text = "Pages affichées : %d et %d. Total pages: %d" % [current_page+1, current_page + 2, total_pages]
 
 
 func _input(event: InputEvent) -> void:
@@ -80,16 +79,16 @@ func _input(event: InputEvent) -> void:
 		_on_prev_page_pressed()
 	if event.is_action_pressed("Next"):
 		_on_next_page_pressed()
-	if JournalManager.current_state == JournalTypes.GAMESTATE.PLAYING:
-		if Input.is_action_just_pressed("Journal"):
+	if Input.is_action_just_pressed("Journal"):
+		if JournalManager.current_state == JournalTypes.GAMESTATE.PLAYING:
 			JournalManager.current_state = JournalTypes.GAMESTATE.ANIMATING
 			self.show()
 			var tween = get_tree().create_tween()
 			tween.tween_property(self, "offset", Vector2(0, 0), 0.5)
 			await tween.finished
 			JournalManager.current_state = JournalTypes.GAMESTATE.JOURNAL
-	if JournalManager.current_state == JournalTypes.GAMESTATE.JOURNAL:
-		if Input.is_action_just_pressed("Journal"):
+			return
+		if JournalManager.current_state == JournalTypes.GAMESTATE.JOURNAL:
 			JournalManager.current_state = JournalTypes.GAMESTATE.ANIMATING
 			var tween = get_tree().create_tween()
 			tween.tween_property(self, "offset", Vector2(0, 600), 0.5)
@@ -100,9 +99,9 @@ func _input(event: InputEvent) -> void:
 
 func _on_texture_button_5_pressed() -> void:
 	if current_page > 12:
-		turn_to_page(12, -1)
+		turn_to_page(11, -1)
 	if current_page < 12:
-		turn_to_page(12, 1)
+		turn_to_page(11, 1)
 	if current_page == 12:
 		return
 
