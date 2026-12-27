@@ -132,8 +132,13 @@ func render_page_data(page_data: Dictionary, page_side: Control) -> void:
 				le.position = item.get("position", Vector2.ZERO)
 				le.size = item.get("size", Vector2(240, 40))
 				le.text = str(item.get("text", ""))
-				le.editable = not bool(item.get("locked", false))
+				var is_locked := bool(item.get("locked", false))
+				le.editable = not is_locked
 				
+				if not is_locked:
+					le.text_changed.connect(func(new_text: String) -> void:
+						item["text"] = new_text
+				)
 				page_side.add_child(le)
 				_attach_drag(le, item)
 
