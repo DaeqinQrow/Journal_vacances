@@ -161,12 +161,15 @@ func render_page_data(page_data: Dictionary, page_side: Control) -> void:
 func _attach_drag(control: Control, item: Dictionary) -> void:
 	if bool(item.get("locked", false)):
 		print("item locked")
+		control.modulate = Color.RED
 		return
 
+	control.mouse_filter = Control.MOUSE_FILTER_STOP
 	var state := {
 		"dragging": false,
 		"offset": Vector2.ZERO,
 	}
+	
 
 	control.gui_input.connect(func(event: InputEvent) -> void:
 		if event.is_action_pressed("deplacer item"):
