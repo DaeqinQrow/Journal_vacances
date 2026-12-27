@@ -105,7 +105,7 @@ var page_test_4: Dictionary = {
 			"type": "pin",
 			"source": JournalTypes.Source.PLAYER,
 			"position": Vector2(110, 120),
-			"texture_path": "res://assets/pins/pin_blue.png",
+			"texture_path": "res://assets/pins/pin_cyan.png",
 			"locked": false,
 		},
 	],

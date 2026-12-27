@@ -4,7 +4,7 @@ extends CanvasLayer
 @export var next_page_button: BaseButton
 @export var page_label: Label # optionnel, pour le test
 @export var flip_overlay: ColorRect
-@export var total_pages: int = 22 # nombre de pages placeholder
+@export var total_pages: int = 15 # nombre de pages placeholder
 @export var l_page_container: Control
 @export var r_page_container: Control
 
@@ -21,9 +21,9 @@ func _ready() -> void:
 	if flip_overlay and flip_overlay.material is ShaderMaterial:
 		_flip_mat = flip_overlay.material as ShaderMaterial
 		_flip_mat.set_shader_parameter("progress", 0.0)
-		flip_overlay.hide()
-	for page in JournalManager.pages:
-		render_page_data(page)
+	
+	render_spread(current_page)
+
 
 func turn_to_page(target_page: int, dir: float) -> void:
 	if JournalManager.current_state != JournalTypes.GAMESTATE.JOURNAL:
@@ -49,18 +49,20 @@ func turn_to_page(target_page: int, dir: float) -> void:
 	go_to_page(target_page)
 	if _flip_mat:
 		_flip_mat.set_shader_parameter("progress", 0.0)
-		flip_overlay.hide()
+
 
 func _on_prev_page_pressed() -> void:
 	turn_to_page(current_page - 2, -1)
 
 func _on_next_page_pressed() -> void:
 	turn_to_page(current_page + 2, 1)
+	print(current_page)
 
 func go_to_page(index: int) -> void:
 	var max_index := maxi(total_pages - 1, 0)
 	current_page = clampi(index, 0, max_index)
 	_refresh_page_ui()
+	render_spread(current_page)
 	print("Pages affichées : %d et %d / %d" % [current_page, current_page + 1, max_index])
 
 func _refresh_page_ui() -> void:
@@ -104,15 +106,24 @@ func _on_texture_button_5_pressed() -> void:
 	if current_page == 12:
 		return
 
+func render_spread(left_index: int) -> void:
+	_clear_container(l_page_container)
+	_clear_container(r_page_container)
 
+	if left_index >= 0 and left_index < JournalManager.pages.size():
+		render_page_data(JournalManager.pages[left_index], l_page_container)
 
-func render_page_data(page_data: Dictionary) -> void:
+	var right_index := left_index + 1
+	if right_index >= 0 and right_index < JournalManager.pages.size():
+		render_page_data(JournalManager.pages[right_index], r_page_container)
 
-	for child in r_page_container.get_children():
+func _clear_container(container: Control) -> void:
+	if container == null:
+		return
+	for child in container.get_children():
 		child.queue_free()
-	for child in l_page_container.get_children():
-		child.queue_free()
 
+func render_page_data(page_data: Dictionary, page_side: Control) -> void:
 	var items: Array = page_data.get("items", [])
 	for item: Dictionary in items:
 		var item_type: String = str(item.get("type", ""))
@@ -124,10 +135,7 @@ func render_page_data(page_data: Dictionary) -> void:
 				le.text = str(item.get("text", ""))
 				le.editable = not bool(item.get("locked", false))
 				
-				if page_data.get("id")%2 == 0:
-					r_page_container.add_child(le)
-				if page_data.get("id")%2 != 0:
-						l_page_container.add_child(le)
+				page_side.add_child(le)
 
 			"label":
 				var lbl := Label.new()
@@ -135,10 +143,7 @@ func render_page_data(page_data: Dictionary) -> void:
 				lbl.size = item.get("size", Vector2(280, 60))
 				lbl.text = str(item.get("text", ""))
 				
-				if page_data.get("id")%2 == 0:
-					r_page_container.add_child(lbl)
-				if page_data.get("id")%2 != 0:
-						l_page_container.add_child(lbl)
+				page_side.add_child(lbl)
 
 			"pin":
 				var pin := TextureRect.new()
@@ -148,7 +153,5 @@ func render_page_data(page_data: Dictionary) -> void:
 				
 				if tex_path != "" and ResourceLoader.exists(tex_path):
 					pin.texture = load(tex_path)
-				if page_data.get("id")%2 == 0:
-					r_page_container.add_child(pin)
-				if page_data.get("id")%2 != 0:
-						l_page_container.add_child(pin)
+					
+				page_side.add_child(pin)

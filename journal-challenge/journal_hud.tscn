@@ -24,7 +24,7 @@ script = ExtResource("1_m7odj")
 prev_page_button = NodePath("PrevPage")
 next_page_button = NodePath("NextPage")
 page_label = NodePath("testlabel")
-flip_overlay = NodePath("TestPages1")
+flip_overlay = NodePath("BackHUD/TestPages1")
 l_page_container = NodePath("PagesControler/PagesLeft")
 r_page_container = NodePath("PagesControler/PagesRight")
 
@@ -46,6 +46,19 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_rlc2u")
 
+[node name="TestPages1" type="ColorRect" parent="BackHUD" unique_id=1587622436]
+material = SubResource("ShaderMaterial_xrivr")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 17.0
+offset_right = -8.0
+offset_bottom = -17.0
+grow_horizontal = 2
+grow_vertical = 2
+
 [node name="PagesControler" type="HBoxContainer" parent="." unique_id=1113385058]
 anchors_preset = -1
 anchor_right = 1.0
@@ -63,42 +76,9 @@ layout_mode = 2
 size_flags_horizontal = 3
 offset_transform_enabled = true
 
-[node name="TextureRect" type="TextureRect" parent="PagesControler/PagesLeft" unique_id=1185286590]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("3_1btka")
-expand_mode = 1
-
 [node name="PagesRight" type="Control" parent="PagesControler" unique_id=314294017]
 layout_mode = 2
 size_flags_horizontal = 3
-
-[node name="TextureRect" type="TextureRect" parent="PagesControler/PagesRight" unique_id=1790881459]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("3_1btka")
-expand_mode = 1
-
-[node name="TestPages1" type="ColorRect" parent="." unique_id=1587622436]
-visible = false
-material = SubResource("ShaderMaterial_xrivr")
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 8.0
-offset_top = 17.0
-offset_right = -8.0
-offset_bottom = -17.0
-grow_horizontal = 2
-grow_vertical = 2
 
 [node name="ToolsPalette" type="HBoxContainer" parent="." unique_id=715117251]
 offset_right = 40.0
