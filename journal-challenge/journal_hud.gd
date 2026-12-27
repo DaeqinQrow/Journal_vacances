@@ -22,9 +22,8 @@ func _ready() -> void:
 		_flip_mat = flip_overlay.material as ShaderMaterial
 		_flip_mat.set_shader_parameter("progress", 0.0)
 		flip_overlay.hide()
-	render_page_data(JournalManager.pages[0])
-	render_page_data(JournalManager.pages[1])
-	
+	for page in JournalManager.pages:
+		render_page_data(page)
 
 func turn_to_page(target_page: int, dir: float) -> void:
 	if JournalManager.current_state != JournalTypes.GAMESTATE.JOURNAL:
@@ -109,10 +108,10 @@ func _on_texture_button_5_pressed() -> void:
 
 func render_page_data(page_data: Dictionary) -> void:
 
-	#for child in r_page_container.get_children():
-		#child.queue_free()
-	#for child in l_page_container.get_children():
-		#child.queue_free()
+	for child in r_page_container.get_children():
+		child.queue_free()
+	for child in l_page_container.get_children():
+		child.queue_free()
 
 	var items: Array = page_data.get("items", [])
 	for item: Dictionary in items:
