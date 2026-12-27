@@ -135,6 +135,7 @@ func render_page_data(page_data: Dictionary, page_side: Control) -> void:
 				le.editable = not bool(item.get("locked", false))
 				
 				page_side.add_child(le)
+				_attach_drag(le, item)
 
 			"label":
 				var lbl := Label.new()
@@ -143,6 +144,7 @@ func render_page_data(page_data: Dictionary, page_side: Control) -> void:
 				lbl.text = str(item.get("text", ""))
 				
 				page_side.add_child(lbl)
+				_attach_drag(lbl, item)
 
 			"pin":
 				var pin := TextureRect.new()
@@ -154,3 +156,40 @@ func render_page_data(page_data: Dictionary, page_side: Control) -> void:
 					pin.texture = load(tex_path)
 					
 				page_side.add_child(pin)
+				_attach_drag(pin, item)
+
+func _attach_drag(control: Control, item: Dictionary) -> void:
+	if bool(item.get("locked", false)):
+		print("item locked")
+		return
+
+	var state := {
+		"dragging": false,
+		"offset": Vector2.ZERO,
+	}
+
+	control.gui_input.connect(func(event: InputEvent) -> void:
+		if event.is_action_pressed("deplacer item"):
+			print("attached")
+			state["dragging"] = true
+			state["offset"] = control.get_local_mouse_position()
+			control.move_to_front()
+			control.release_focus()
+			control.accept_event()
+		elif event.is_action_released("deplacer item") and state["dragging"]:
+			print("released")
+			state["dragging"] = false
+			item["position"] = control.position
+			control.accept_event()
+		elif event is InputEventMouseMotion and state["dragging"]:
+			print("moving")
+			var next_pos: Vector2 = control.position + event.relative
+			# Optionnel : borne dans le conteneur parent
+			var parent_ctrl := control.get_parent() as Control
+			if parent_ctrl:
+				var max_pos := (parent_ctrl.size - control.size).max(Vector2.ZERO)
+				next_pos = next_pos.clamp(Vector2.ZERO, max_pos)
+			control.position = next_pos
+			item["position"] = control.position
+			control.accept_event()
+	)
