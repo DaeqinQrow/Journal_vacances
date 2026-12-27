@@ -24,7 +24,6 @@ func _ready() -> void:
 		flip_overlay.hide()
 	render_page_data(JournalManager.pages[0])
 	render_page_data(JournalManager.pages[1])
-	print(JournalManager.pages[0].get("items", "ne marche pas"))
 	
 
 func turn_to_page(target_page: int, dir: float) -> void:
@@ -125,7 +124,7 @@ func render_page_data(page_data: Dictionary) -> void:
 				le.size = item.get("size", Vector2(240, 40))
 				le.text = str(item.get("text", ""))
 				le.editable = not bool(item.get("locked", false))
-				print("line edit marche")
+				
 				if page_data.get("id")%2 == 0:
 					r_page_container.add_child(le)
 				if page_data.get("id")%2 != 0:
@@ -136,7 +135,7 @@ func render_page_data(page_data: Dictionary) -> void:
 				lbl.position = item.get("position", Vector2.ZERO)
 				lbl.size = item.get("size", Vector2(280, 60))
 				lbl.text = str(item.get("text", ""))
-				print("label marche")
+				
 				if page_data.get("id")%2 == 0:
 					r_page_container.add_child(lbl)
 				if page_data.get("id")%2 != 0:
@@ -147,7 +146,7 @@ func render_page_data(page_data: Dictionary) -> void:
 				pin.position = item.get("position", Vector2.ZERO)
 				pin.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 				var tex_path: String = str(item.get("texture_path", ""))
-				print("pin marche")
+				
 				if tex_path != "" and ResourceLoader.exists(tex_path):
 					pin.texture = load(tex_path)
 				if page_data.get("id")%2 == 0:
