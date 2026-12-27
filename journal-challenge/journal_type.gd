@@ -1,6 +1,8 @@
 class_name JournalTypes
 extends RefCounted
 
+enum GAMESTATE {PLAYING, JOURNAL, PAUSE, ANIMATING, ENDGAME }
+
 enum PageKind {
 	CUSTOM,
 	MAP,
@@ -23,29 +25,3 @@ enum TextStyle {
 
 
 # Exemple de structure d'une page
-var page_001: Dictionary = {
-	"id": "page_001",                 # ID unique (String)
-	"kind": PageKind.CUSTOM,
-	"special_id": "",                 # ex: "map", "glossary", "index" si page spéciale
-	"title": "Notes",
-	"items": [                        # Array[Dictionary]
-		{
-			"id": "item_101",
-			"type": "line_edit",        # "line_edit" | "label" | "pin"
-			"source": Source.PLAYER,
-			"style": TextStyle.POST_IT,
-			"position": Vector2(120, 90),
-			"size": Vector2(260, 48),
-			"text": "Première piste...",
-			"locked": false,
-		},
-		{
-			"id": "item_102",
-			"type": "pin",
-			"source": Source.PLAYER,
-			"position": Vector2(410, 220),
-			"texture_path": "res://pins/pin_red.png",
-			"locked": false,
-		},
-	],
-}

@@ -18,13 +18,15 @@ shader_parameter/fold_angle = -0.01999997836454004
 shader_parameter/shadow_strength = 0.858000040755
 shader_parameter/back_tint = Color(0.7479551, 0.66539997, 0.49852955, 1)
 
-[node name="JournalHUD" type="CanvasLayer" unique_id=1852586800 node_paths=PackedStringArray("prev_page_button", "next_page_button", "page_label", "flip_overlay")]
+[node name="JournalHUD" type="CanvasLayer" unique_id=1852586800 node_paths=PackedStringArray("prev_page_button", "next_page_button", "page_label", "flip_overlay", "l_page_container", "r_page_container")]
 layer = 100
 script = ExtResource("1_m7odj")
 prev_page_button = NodePath("PrevPage")
 next_page_button = NodePath("NextPage")
 page_label = NodePath("testlabel")
 flip_overlay = NodePath("TestPages1")
+l_page_container = NodePath("PagesControler/PagesLeft")
+r_page_container = NodePath("PagesControler/PagesRight")
 
 [node name="BackHUD" type="Control" parent="." unique_id=577113912]
 layout_mode = 3
@@ -86,6 +88,7 @@ texture = ExtResource("3_1btka")
 expand_mode = 1
 
 [node name="TestPages1" type="ColorRect" parent="." unique_id=1587622436]
+visible = false
 material = SubResource("ShaderMaterial_xrivr")
 anchors_preset = 15
 anchor_right = 1.0
