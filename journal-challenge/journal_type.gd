@@ -21,7 +21,13 @@ enum TextStyle {
 	BOXED,
 }
 
-
+enum PageState {
+	NORMAL,
+	BURNED,
+	SEALED,
+	OLD,
+	DARK,
+}
 
 
 # Exemple de structure d'une page
