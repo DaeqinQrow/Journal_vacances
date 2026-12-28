@@ -8,5 +8,5 @@ extends Resource
 @export var title: String = "Notes"
 @export var bg_texture: Texture2D
 @export var page_size: Vector2 = Vector2(520, 720)
-@export var state: JournalTypes.PageState = JournalTypes.PageState.NORMAL
+@export var state: JournalTypes.PageState 
 @export var items: Array[PageItemRes] = []
