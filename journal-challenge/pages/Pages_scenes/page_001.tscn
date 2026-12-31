@@ -2,6 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://dtm0qtqri2w2b" path="res://pages/Pages_scenes/page_template.tscn" id="1_2ccwn"]
 [ext_resource type="Script" uid="uid://csx6amsac0low" path="res://Ressources/page_items_res.gd" id="2_ksde2"]
+[ext_resource type="Texture2D" uid="uid://mviho3qwmj4j" path="res://assets/pins/pin_star.png" id="3_ksde2"]
+[ext_resource type="Texture2D" uid="uid://bot05rhbl0h54" path="res://assets/pins/pin_green.png" id="4_f4tb0"]
 
 [node name="Page001" unique_id=1017753911 instance=ExtResource("1_2ccwn")]
 
@@ -14,4 +16,41 @@ offset_bottom = 222.0
 pivot_offset_ratio = Vector2(0.5, 0.5)
 text = "Ceci est un test pour la page 1 - movible"
 script = ExtResource("2_ksde2")
-id = "001"
+
+[node name="TextureRect" type="TextureRect" parent="ItemsContainer" parent_id_path=PackedInt32Array(377404445) index="1" unique_id=178241443]
+layout_mode = 0
+offset_left = 103.0
+offset_top = 290.0
+offset_right = 143.0
+offset_bottom = 330.0
+texture = ExtResource("3_ksde2")
+script = ExtResource("2_ksde2")
+id = "02"
+type = 2
+item_texture = ExtResource("3_ksde2")
+
+[node name="TextureRect2" type="TextureRect" parent="ItemsContainer" parent_id_path=PackedInt32Array(377404445) index="2" unique_id=1606668327]
+layout_mode = 0
+offset_left = 336.0
+offset_top = 109.0
+offset_right = 376.0
+offset_bottom = 149.0
+texture = ExtResource("4_f4tb0")
+script = ExtResource("2_ksde2")
+id = "02"
+type = 2
+item_texture = ExtResource("4_f4tb0")
+
+[node name="LineEdit" type="LineEdit" parent="ItemsContainer" parent_id_path=PackedInt32Array(377404445) index="3" unique_id=705057461]
+layout_mode = 0
+offset_left = 163.0
+offset_top = 387.0
+offset_right = 299.0
+offset_bottom = 418.0
+text = "texte modifiable"
+alignment = 1
+expand_to_text_length = true
+script = ExtResource("2_ksde2")
+id = "03"
+type = 1
+container_kind = 2

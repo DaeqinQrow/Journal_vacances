@@ -129,33 +129,33 @@ func render_page_data(page_data: Dictionary, page_side: Control) -> void:
 		match item_type:
 			"line_edit":
 				var le := LineEdit.new()
-				le.position = item.get("position", Vector2.ZERO)
-				le.size = item.get("size", Vector2(240, 40))
-				le.text = str(item.get("text", ""))
+				le.position = item.get("item_position", Vector2.ZERO)
+				le.size = item.get("item_size", Vector2(240, 40))
+				le.text = str(item.get("item_text", ""))
 				var is_locked := bool(item.get("locked", false))
 				le.editable = not is_locked
 				
 				if not is_locked:
 					le.text_changed.connect(func(new_text: String) -> void:
-						item["text"] = new_text
+						item["item_text"] = new_text
 				)
 				page_side.add_child(le)
 				_attach_drag(le, item)
 
 			"label":
 				var lbl := Label.new()
-				lbl.position = item.get("position", Vector2.ZERO)
-				lbl.size = item.get("size", Vector2(280, 60))
-				lbl.text = str(item.get("text", ""))
+				lbl.position = item.get("item_position", Vector2.ZERO)
+				lbl.size = item.get("item_size", Vector2(280, 60))
+				lbl.text = str(item.get("item_text", ""))
 				
 				page_side.add_child(lbl)
 				_attach_drag(lbl, item)
 
 			"pin":
 				var pin := TextureRect.new()
-				pin.position = item.get("position", Vector2.ZERO)
+				pin.position = item.get("item_position", Vector2.ZERO)
 				pin.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-				var tex_path: String = str(item.get("texture_path", ""))
+				var tex_path: String = str(item.get("item_texture", ""))
 				
 				if tex_path != "" and ResourceLoader.exists(tex_path):
 					pin.texture = load(tex_path)

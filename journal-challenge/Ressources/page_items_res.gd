@@ -1,5 +1,5 @@
 class_name PageItemRes
-extends Resource
+extends Control
 
 enum ItemType { LABEL, LINE_EDIT, PIN }
 enum VisualStyle { CLASSIC, BURNED, SPILLED, UV, CREEPY }

@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://3hl0hobc833u"]
+
+[ext_resource type="Script" uid="uid://cg1xl8724hl46" path="res://Journal2Scene/journal_test_2.gd" id="1_f7jet"]
+[ext_resource type="Texture2D" uid="uid://bk3lycbje65b3" path="res://assets/BG_leather.jpg" id="1_jdr3e"]
+[ext_resource type="PackedScene" uid="uid://63cgkvyyertj" path="res://pages/Pages_scenes/page_001.tscn" id="1_wfmfx"]
+[ext_resource type="PackedScene" uid="uid://co1fprqffki5i" path="res://pages/Pages_scenes/page_002.tscn" id="2_jdr3e"]
+[ext_resource type="PackedScene" uid="uid://dtm0qtqri2w2b" path="res://pages/Pages_scenes/page_template.tscn" id="2_lx8r4"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_jdr3e"]
+load_path = "res://.godot/imported/BG_leather.jpg-98055454625200800e723e7e14af7114.ctex"
+
+[node name="JournalTest2" type="Control" unique_id=1349275953]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_f7jet")
+Pages = Array[PackedScene]([ExtResource("2_lx8r4"), ExtResource("1_wfmfx"), ExtResource("2_jdr3e")])
+
+[node name="BGContainer" type="Control" parent="." unique_id=1168622037]
+layout_mode = 1
+anchor_left = 0.03
+anchor_top = 0.03
+anchor_right = 0.97
+anchor_bottom = 0.97
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect2" type="TextureRect" parent="BGContainer" unique_id=1323741891]
+self_modulate = Color(0, 0, 0, 0.7647059)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.027, 1.033)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = SubResource("CompressedTexture2D_jdr3e")
+
+[node name="TextureRect" type="TextureRect" parent="BGContainer" unique_id=23968463]
+self_modulate = Color(0.63, 0.44730002, 0.44730002, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_jdr3e")
+
+[node name="PagesContainer" type="Control" parent="." unique_id=1206758249]
+custom_minimum_size = Vector2(960, 540)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -490.0
+offset_top = -270.0
+offset_right = 490.0
+offset_bottom = 270.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="TextureRect" type="TextureRect" parent="PagesContainer" unique_id=1597676128]
+self_modulate = Color(0, 0, 0, 0.28627452)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1, 1.05)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("1_jdr3e")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PagesContainer" unique_id=352764368]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -486.0
+offset_top = -270.0
+offset_right = 486.0
+offset_bottom = 270.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LeftPageContainer" type="Control" parent="PagesContainer/HBoxContainer" unique_id=1592939406]
+layout_mode = 2
+
+[node name="VSeparator" type="VSeparator" parent="PagesContainer/HBoxContainer" unique_id=545721306]
+layout_mode = 2
+
+[node name="RightPageContainer" type="Control" parent="PagesContainer/HBoxContainer" unique_id=1586333243]
+layout_mode = 2

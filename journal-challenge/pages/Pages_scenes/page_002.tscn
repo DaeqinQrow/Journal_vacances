@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://co1fprqffki5i"]
+
+[ext_resource type="PackedScene" uid="uid://63cgkvyyertj" path="res://pages/Pages_scenes/page_001.tscn" id="1_nocby"]
+
+[node name="Page002" unique_id=1017753911 instance=ExtResource("1_nocby")]
+
+[node name="Label" parent="ItemsContainer" parent_id_path=PackedInt32Array(377404445) index="0" unique_id=1222466358]
+offset_left = 45.0
+offset_top = 396.0
+offset_right = 387.0
+offset_bottom = 419.0
+text = "Ceci est un test pour la page 2 - non-movible"
+locked = true
+
+[node name="TextureRect" parent="ItemsContainer" parent_id_path=PackedInt32Array(377404445) index="1" unique_id=178241443]
+offset_left = 317.0
+offset_top = 226.0
+offset_right = 357.0
+offset_bottom = 266.0
+
+[node name="TextureRect2" parent="ItemsContainer" parent_id_path=PackedInt32Array(377404445) index="2" unique_id=1606668327]
+offset_left = 118.0
+offset_top = 123.0
+offset_right = 158.0
+offset_bottom = 163.0
+
+[node name="LineEdit" parent="ItemsContainer" parent_id_path=PackedInt32Array(377404445) index="3" unique_id=705057461]
+offset_left = 240.0
+offset_top = 79.0
+offset_right = 431.0
+offset_bottom = 110.0
+text = "texte modifiable page 2"
