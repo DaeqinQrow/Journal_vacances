@@ -1,38 +1,27 @@
 [gd_scene format=3 uid="uid://dtm0qtqri2w2b"]
 
-[ext_resource type="Script" uid="uid://bxbucns5jr5w3" path="res://pages/page_template.gd" id="1_rwn73"]
-[ext_resource type="Texture2D" uid="uid://brt30g67ucabq" path="res://assets/page.jpg" id="2_hiign"]
-[ext_resource type="Script" uid="uid://csx6amsac0low" path="res://Ressources/page_items_res.gd" id="3_j3j06"]
-[ext_resource type="Texture2D" uid="uid://bot05rhbl0h54" path="res://assets/pins/pin_green.png" id="4_j3j06"]
-[ext_resource type="Script" uid="uid://c6oyis6abbqeh" path="res://Ressources/page_template_res.gd" id="4_yhshx"]
+[ext_resource type="Texture2D" uid="uid://brt30g67ucabq" path="res://assets/page.jpg" id="1_2108e"]
 
-[sub_resource type="Resource" id="Resource_roxfx"]
-script = ExtResource("3_j3j06")
-type = 2
-position = Vector2(0.115, 0)
-pin_texture = ExtResource("4_j3j06")
-metadata/_custom_type_script = "uid://csx6amsac0low"
-
-[sub_resource type="Resource" id="Resource_hnj1k"]
-script = ExtResource("4_yhshx")
-bg_texture = ExtResource("2_hiign")
-items = Array[ExtResource("3_j3j06")]([SubResource("Resource_roxfx")])
-metadata/_custom_type_script = "uid://c6oyis6abbqeh"
+[sub_resource type="GDScript" id="GDScript_ldash"]
+script/source = "extends Control
+"
 
 [node name="PageTemplate" type="Control" unique_id=1017753911]
+custom_minimum_size = Vector2(480, 540)
 layout_mode = 3
-anchor_left = 0.277
-anchor_right = 0.72300005
-anchor_bottom = 1.0
-offset_left = -319.104
-offset_top = -3.0
-offset_right = -318.89606
-offset_bottom = -3.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -148.5
+offset_top = -210.0
+offset_right = 148.5
+offset_bottom = 210.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_rwn73")
-page_data = SubResource("Resource_hnj1k")
-metadata/_edit_use_anchors_ = true
+script = SubResource("GDScript_ldash")
+metadata/_edit_lock_ = true
 
 [node name="PageBackGround" type="TextureRect" parent="." unique_id=1595875683]
 layout_mode = 1
@@ -42,6 +31,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+texture = ExtResource("1_2108e")
+expand_mode = 1
+metadata/_edit_lock_ = true
 
 [node name="ItemsContainer" type="Control" parent="." unique_id=377404445]
 layout_mode = 1
@@ -51,3 +43,4 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
+metadata/_edit_lock_ = true

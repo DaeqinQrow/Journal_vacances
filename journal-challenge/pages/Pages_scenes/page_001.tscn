@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://63cgkvyyertj"]
+
+[ext_resource type="PackedScene" uid="uid://dtm0qtqri2w2b" path="res://pages/Pages_scenes/page_template.tscn" id="1_2ccwn"]
+[ext_resource type="Script" uid="uid://csx6amsac0low" path="res://Ressources/page_items_res.gd" id="2_ksde2"]
+
+[node name="Page001" unique_id=1017753911 instance=ExtResource("1_2ccwn")]
+
+[node name="Label" type="Label" parent="ItemsContainer" parent_id_path=PackedInt32Array(377404445) index="0" unique_id=1222466358]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 199.0
+offset_right = 407.0
+offset_bottom = 222.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+text = "Ceci est un test pour la page 1 - movible"
+script = ExtResource("2_ksde2")
+id = "001"
