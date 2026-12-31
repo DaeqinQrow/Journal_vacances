@@ -8,6 +8,10 @@ extends Control
 var pageIndex : int = 1
 
 func _ready() -> void:
-	LeftPageContainer.add_child(Pages[pageIndex].instantiate())
+	var left_page = Pages[pageIndex].instantiate()
 	pageIndex += 1
-	RightPageContainer.add_child(Pages[pageIndex].instantiate())
+	var right_page = Pages[pageIndex].instantiate()
+	
+	LeftPageContainer.add_child(left_page)
+	RightPageContainer.add_child(right_page)
+	LeftPageContainer.get_children()

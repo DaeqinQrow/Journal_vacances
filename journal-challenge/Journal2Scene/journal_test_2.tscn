@@ -9,7 +9,7 @@
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_jdr3e"]
 load_path = "res://.godot/imported/BG_leather.jpg-98055454625200800e723e7e14af7114.ctex"
 
-[node name="JournalTest2" type="Control" unique_id=1349275953]
+[node name="JournalTest2" type="Control" unique_id=1349275953 node_paths=PackedStringArray("LeftPageContainer", "RightPageContainer")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -18,6 +18,8 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_f7jet")
 Pages = Array[PackedScene]([ExtResource("2_lx8r4"), ExtResource("1_wfmfx"), ExtResource("2_jdr3e")])
+LeftPageContainer = NodePath("PagesContainer/HBoxContainer/LeftPageContainer")
+RightPageContainer = NodePath("PagesContainer/HBoxContainer/RightPageContainer")
 
 [node name="BGContainer" type="Control" parent="." unique_id=1168622037]
 layout_mode = 1
@@ -94,9 +96,11 @@ grow_vertical = 2
 
 [node name="LeftPageContainer" type="Control" parent="PagesContainer/HBoxContainer" unique_id=1592939406]
 layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="VSeparator" type="VSeparator" parent="PagesContainer/HBoxContainer" unique_id=545721306]
 layout_mode = 2
 
 [node name="RightPageContainer" type="Control" parent="PagesContainer/HBoxContainer" unique_id=1586333243]
 layout_mode = 2
+size_flags_horizontal = 3
