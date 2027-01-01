@@ -12,6 +12,8 @@ var right_buffer : Control
 var left_buffer : Control
 
 var pageIndex : int = 0
+var l_page_counter: int = 0
+var r_page_counter: int = 0
 
 func _ready() -> void:
 	pass
@@ -43,10 +45,26 @@ func tourner_page(vers):
 	pageIndex += vers
 	
 	if pageIndex < 0:
-		pageIndex = Pages.size()
-	if pageIndex > Pages.size():
 		pageIndex = 0
+	if pageIndex > Pages.size()-1:
+		pageIndex = Pages.size()-1
 	
+	if pageIndex %2 == 0:
+		l_page_counter += 1
+		left_page = Pages[pageIndex].instantiate()
+		LeftPageContainer.add_child(left_page)
+			
+	if pageIndex %2 != 0:
+		r_page_counter += 1
+		right_page = Pages[pageIndex].instantiate()
+		RightPageContainer.add_child(right_page)
 	
-	print(pageIndex)
-	
+	if l_page_counter >= 2:
+		var buffer_clear:= LeftPageContainer.get_child(0)
+		buffer_clear.queue_free()
+		l_page_counter = 1
+		
+	if r_page_counter >= 2:
+		var buffer_clear:= RightPageContainer.get_child(0)
+		buffer_clear.queue_free()
+		r_page_counter = 1
