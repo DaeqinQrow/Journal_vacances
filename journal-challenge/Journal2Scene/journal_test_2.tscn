@@ -12,7 +12,7 @@
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_jdr3e"]
 load_path = "res://.godot/imported/BG_leather.jpg-98055454625200800e723e7e14af7114.ctex"
 
-[node name="JournalTest2" type="Control" unique_id=1349275953 node_paths=PackedStringArray("LeftPageContainer", "RightPageContainer")]
+[node name="JournalTest2" type="Control" unique_id=1349275953 node_paths=PackedStringArray("l_container", "r_container")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -20,9 +20,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_f7jet")
-Pages = Array[PackedScene]([ExtResource("2_lx8r4"), ExtResource("1_wfmfx"), ExtResource("2_jdr3e"), ExtResource("5_ruhwq"), ExtResource("6_k0dos"), ExtResource("7_3icaq")])
-LeftPageContainer = NodePath("PagesContainer/HBoxContainer/LeftPageContainer")
-RightPageContainer = NodePath("PagesContainer/HBoxContainer/RightPageContainer")
+Pages = Array[PackedScene]([ExtResource("2_lx8r4"), ExtResource("1_wfmfx"), ExtResource("2_jdr3e"), ExtResource("5_ruhwq"), ExtResource("6_k0dos"), ExtResource("7_3icaq"), ExtResource("2_lx8r4")])
+l_container = NodePath("PagesContainer/HBoxContainer/LeftPageContainer")
+r_container = NodePath("PagesContainer/HBoxContainer/RightPageContainer")
 
 [node name="BGContainer" type="Control" parent="." unique_id=1168622037]
 layout_mode = 1
