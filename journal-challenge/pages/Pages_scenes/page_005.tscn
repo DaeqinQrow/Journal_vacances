@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://30g1vj22k8wr"]
+
+[ext_resource type="PackedScene" uid="uid://cgmlos1ebft0s" path="res://pages/Pages_scenes/page_004.tscn" id="1_y6hub"]
+
+[node name="Page005" unique_id=1017753911 instance=ExtResource("1_y6hub")]
+
+[node name="Label" parent="ItemsContainer" parent_id_path=PackedInt32Array(377404445) index="0" unique_id=1222466358]
+offset_left = 29.0
+offset_top = 196.0
+offset_right = 261.0
+offset_bottom = 219.0
+text = "Ceci est un test pour la page 5"
+
+[node name="TextureRect" parent="ItemsContainer" parent_id_path=PackedInt32Array(377404445) index="1" unique_id=178241443]
+offset_left = 368.0
+offset_top = 123.0
+offset_right = 414.0
+offset_bottom = 159.0
+
+[node name="TextureRect2" parent="ItemsContainer" parent_id_path=PackedInt32Array(377404445) index="2" unique_id=1606668327]
+offset_left = 140.0
+offset_top = 184.0
+offset_right = 180.0
+offset_bottom = 224.0
+
+[node name="LineEdit" parent="ItemsContainer" parent_id_path=PackedInt32Array(377404445) index="3" unique_id=705057461]
+offset_left = 238.0
+offset_top = 373.0
+offset_right = 429.0
+offset_bottom = 404.0

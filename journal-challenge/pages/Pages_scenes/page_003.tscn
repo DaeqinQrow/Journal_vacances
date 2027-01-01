@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dq3erb4irvtku"]
+
+[ext_resource type="PackedScene" uid="uid://co1fprqffki5i" path="res://pages/Pages_scenes/page_002.tscn" id="1_qsqow"]
+
+[node name="Page003" unique_id=1017753911 instance=ExtResource("1_qsqow")]
+
+[node name="Label" parent="ItemsContainer" parent_id_path=PackedInt32Array(377404445) index="0" unique_id=1222466358]
+text = "Ceci est un test pour la page 3 - non-movible"
+
+[node name="TextureRect" parent="ItemsContainer" parent_id_path=PackedInt32Array(377404445) index="1" unique_id=178241443]
+offset_left = 52.0
+offset_top = 283.0
+offset_right = 143.0
+offset_bottom = 361.0
+
+[node name="TextureRect2" parent="ItemsContainer" parent_id_path=PackedInt32Array(377404445) index="2" unique_id=1606668327]
+offset_left = 415.0
+offset_top = 348.0
+offset_right = 455.0
+offset_bottom = 388.0
+
+[node name="LineEdit" parent="ItemsContainer" parent_id_path=PackedInt32Array(377404445) index="3" unique_id=705057461]
+text = ""
+placeholder_text = "texte modifiable 3"

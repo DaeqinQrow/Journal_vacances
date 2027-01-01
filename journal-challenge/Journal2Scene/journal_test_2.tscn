@@ -5,6 +5,9 @@
 [ext_resource type="PackedScene" uid="uid://63cgkvyyertj" path="res://pages/Pages_scenes/page_001.tscn" id="1_wfmfx"]
 [ext_resource type="PackedScene" uid="uid://co1fprqffki5i" path="res://pages/Pages_scenes/page_002.tscn" id="2_jdr3e"]
 [ext_resource type="PackedScene" uid="uid://dtm0qtqri2w2b" path="res://pages/Pages_scenes/page_template.tscn" id="2_lx8r4"]
+[ext_resource type="PackedScene" uid="uid://dq3erb4irvtku" path="res://pages/Pages_scenes/page_003.tscn" id="5_ruhwq"]
+[ext_resource type="PackedScene" uid="uid://cgmlos1ebft0s" path="res://pages/Pages_scenes/page_004.tscn" id="6_k0dos"]
+[ext_resource type="PackedScene" uid="uid://30g1vj22k8wr" path="res://pages/Pages_scenes/page_005.tscn" id="7_3icaq"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_jdr3e"]
 load_path = "res://.godot/imported/BG_leather.jpg-98055454625200800e723e7e14af7114.ctex"
@@ -17,7 +20,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_f7jet")
-Pages = Array[PackedScene]([ExtResource("2_lx8r4"), ExtResource("1_wfmfx"), ExtResource("2_jdr3e")])
+Pages = Array[PackedScene]([ExtResource("2_lx8r4"), ExtResource("1_wfmfx"), ExtResource("2_jdr3e"), ExtResource("5_ruhwq"), ExtResource("6_k0dos"), ExtResource("7_3icaq")])
 LeftPageContainer = NodePath("PagesContainer/HBoxContainer/LeftPageContainer")
 RightPageContainer = NodePath("PagesContainer/HBoxContainer/RightPageContainer")
 
