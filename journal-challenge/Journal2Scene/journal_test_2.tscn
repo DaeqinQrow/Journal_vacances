@@ -108,3 +108,26 @@ layout_mode = 2
 [node name="RightPageContainer" type="Control" parent="PagesContainer/HBoxContainer" unique_id=1586333243]
 layout_mode = 2
 size_flags_horizontal = 3
+
+[node name="ButtonsContainer" type="HBoxContainer" parent="." unique_id=1894993889]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 663.0
+offset_top = 584.0
+offset_right = -38.0
+offset_bottom = -27.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 2
+
+[node name="PinButton" type="Button" parent="ButtonsContainer" unique_id=814584057]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Add Pin"
+
+[node name="TextButton" type="Button" parent="ButtonsContainer" unique_id=2004355685]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Add Text"

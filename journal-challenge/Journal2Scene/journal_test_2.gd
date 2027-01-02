@@ -8,18 +8,11 @@ extends Control
 var l_shown_page : Control
 var r_shown_page : Control
 
-#var l_buffer_page : Control
-#var r_buffer_page : Control
-
 var page_index : int = 0
-#var l_page_counter: int = 0
-#var r_page_counter: int = 0
+
 
 func _ready() -> void:
 	# ---- Initialisation -----
-	#l_shown_page = Pages[page_index].instantiate()
-	#l_container.add_child(l_shown_page)
-	
 	page_index += 1
 	r_shown_page = Pages[page_index].instantiate()
 	r_container.add_child(r_shown_page)
@@ -36,13 +29,10 @@ func tourner_page(vers):
 		return
 	
 	page_index += vers*2
-	
 	if page_index < 1:
 		page_index = 1
-		#ici call quand y'a pas de page à gauche
 	if page_index > Pages.size()-1:
 		page_index = Pages.size()-1
-		#ici call quand y'a pas de page à droite
 	
 	nouvelle_page()
 

@@ -137,8 +137,7 @@ func render_page_data(page_data: Dictionary, page_side: Control) -> void:
 				
 				if not is_locked:
 					le.text_changed.connect(func(new_text: String) -> void:
-						item["item_text"] = new_text
-				)
+						item["item_text"] = new_text)
 				page_side.add_child(le)
 				_attach_drag(le, item)
 
